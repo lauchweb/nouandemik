@@ -78,6 +78,10 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    body.menu-open {
+      overflow: hidden;
+    }
+
     .page {
       min-height: 100vh;
       display: flex;
@@ -92,6 +96,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: relative;
+      z-index: 1002;
     }
 
     .logo {
@@ -102,7 +108,7 @@
       text-decoration: none;
     }
 
-    /* THREE-LINE MENU */
+    /* MENU BUTTON */
 
     .menu-button {
       width: 27px;
@@ -114,6 +120,8 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
+      position: relative;
+      z-index: 1004;
     }
 
     .menu-button span {
@@ -121,30 +129,86 @@
       width: 100%;
       height: 2px;
       background: var(--title);
+      transition: transform 0.25s ease, opacity 0.2s ease;
+      transform-origin: center;
     }
 
-    /* MENU */
+    /* CROSS WHEN OPEN */
+
+    .menu-button.active span:nth-child(1) {
+      transform: translateY(9.5px) rotate(45deg);
+    }
+
+    .menu-button.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button.active span:nth-child(3) {
+      transform: translateY(-9.5px) rotate(-45deg);
+    }
+
+    /* FULL-SCREEN MENU */
 
     nav {
-      display: none;
-      padding: 20px 5% 28px;
+      position: fixed;
+      inset: 0;
+      z-index: 1001;
+
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+
+      background: var(--background);
+
+      display: flex;
       flex-direction: column;
-      gap: 20px;
+
+      padding: 120px 7% 45px;
+
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
     }
 
     nav.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* NAVIGATION LINKS */
+
+    .menu-links {
       display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 30px;
     }
 
     nav a {
       color: var(--title);
-      font-size: 18px;
+      font-size: clamp(25px, 3.5vw, 34px);
+      font-weight: 400;
+      letter-spacing: -0.7px;
       text-decoration: none;
       transition: opacity 0.2s ease;
     }
 
     nav a:hover {
       opacity: 0.6;
+    }
+
+    /* HOME AT BOTTOM LEFT */
+
+    .menu-home {
+      margin-top: auto;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      color: var(--text);
     }
 
     /* MAIN */
@@ -160,19 +224,19 @@
     }
 
     h1 {
-      margin: 0 0 12px;
+      margin: 0 0 5px;
       color: var(--title);
-      font-size: clamp(30px, 4vw, 46px);
-      line-height: 1.15;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.2;
       font-weight: 500;
-      letter-spacing: -1.2px;
+      letter-spacing: -0.8px;
     }
 
     .intro-text {
       margin: 0;
       color: var(--text);
-      font-size: 15px;
-      line-height: 1.6;
+      font-size: 14px;
+      line-height: 1.5;
     }
 
     /* CENTRAL IMAGE PLACEHOLDER */
@@ -185,16 +249,9 @@
     .image-placeholder {
       width: 100%;
       aspect-ratio: 2 / 1;
-
-      /* Same colour as the page */
       background: var(--background);
-
-      /* Visible continuous border */
       border: 2px solid var(--image-border);
-
-      /* Rounded corners */
       border-radius: 13px;
-
       overflow: hidden;
     }
 
@@ -204,7 +261,6 @@
       max-width: 620px;
       margin: 0 auto;
       padding: 17px 24px 65px;
-
       color: var(--text);
       font-size: 15px;
       line-height: 1.7;
@@ -216,7 +272,6 @@
     footer {
       width: 100%;
       padding: 28px 5%;
-
       background: var(--background);
       color: var(--text);
       font-size: 12px;
@@ -236,6 +291,11 @@
 
       .image-area {
         padding: 20px 12%;
+      }
+
+      nav {
+        padding-left: 9%;
+        padding-right: 9%;
       }
 
     }
@@ -260,18 +320,34 @@
         padding: 25px 6%;
       }
 
+      nav {
+        padding: 105px 8% 35px;
+      }
+
+      .menu-links {
+        gap: 26px;
+      }
+
+      nav a {
+        font-size: 27px;
+      }
+
     }
 
     /* ACCESSIBILITY */
 
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
 
-      nav a {
+      nav,
+      nav a,
+      .menu-button span {
         transition: none;
       }
+
     }
 
   </style>
@@ -308,17 +384,25 @@
 
     </header>
 
-    <!-- NAVIGATION -->
+    <!-- FULL-SCREEN MENU -->
 
     <nav id="mainMenu" aria-label="Main navigation">
 
-      <a href="/nursery.html">NURSERY</a>
+      <div class="menu-links">
 
-      <a href="/fieldwork.html">FIELDWORK</a>
+        <a href="/nursery.html">NURSERY</a>
 
-      <a href="/about.html">ABOUT</a>
+        <a href="/fieldwork.html">FIELDWORK</a>
 
-      <a href="mailto:YOUR-CONTACT-EMAIL">CONTACT</a>
+        <a href="/about.html">ABOUT</a>
+
+        <a href="mailto:YOUR-CONTACT-EMAIL">CONTACT</a>
+
+      </div>
+
+      <a class="menu-home" href="https://nou.andemik.com/">
+        HOME
+      </a>
 
     </nav>
 
@@ -379,21 +463,43 @@
     const mainMenu =
       document.getElementById("mainMenu");
 
+    function closeMenu() {
+      mainMenu.classList.remove("open");
+      menuButton.classList.remove("active");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Open menu");
+      document.body.classList.remove("menu-open");
+    }
+
+    function openMenu() {
+      mainMenu.classList.add("open");
+      menuButton.classList.add("active");
+      menuButton.setAttribute("aria-expanded", "true");
+      menuButton.setAttribute("aria-label", "Close menu");
+      document.body.classList.add("menu-open");
+    }
+
     menuButton.addEventListener("click", () => {
 
       const isOpen =
-        mainMenu.classList.toggle("open");
+        mainMenu.classList.contains("open");
 
-      menuButton.setAttribute(
-        "aria-expanded",
-        isOpen
-      );
+      if (isOpen) {
+        closeMenu();
+      } else {
+        openMenu();
+      }
 
-      menuButton.setAttribute(
-        "aria-label",
-        isOpen ? "Close menu" : "Open menu"
-      );
+    });
 
+    mainMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
     });
 
   </script>
