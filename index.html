@@ -1,12 +1,12 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>NOU ANDEMIK — Native Flora</title>
+  <!-- Primary SEO -->
+  <title>NOU ANDEMIK — Official Website</title>
 
   <meta
     name="description"
@@ -14,338 +14,263 @@
   >
 
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#F0EFE8">
 
   <link rel="canonical" href="https://nou.andemik.com/">
-  <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="manifest" href="/site.webmanifest">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NOU ANDEMIK — Native Flora">
+  <meta property="og:site_name" content="NOU ANDEMIK">
+  <meta
+    property="og:title"
+    content="NOU ANDEMIK — Rooted in Conservation"
+  >
   <meta
     property="og:description"
-    content="NOU ANDEMIK is dedicated to keeping our native flora rooted for generations to come."
+    content="Growing, learning and caring for native flora."
   >
   <meta property="og:url" content="https://nou.andemik.com/">
-  <meta property="og:image" content="https://nou.andemik.com/og.jpg">
-  <meta property="og:image:alt" content="NOU ANDEMIK">
-  <meta property="og:site_name" content="NOU ANDEMIK">
+  <meta property="og:locale" content="en_US">
 
-  <!-- Twitter / X -->
+  <!-- Social sharing -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="NOU ANDEMIK — Native Flora">
+  <meta
+    name="twitter:title"
+    content="NOU ANDEMIK — Rooted in Conservation"
+  >
   <meta
     name="twitter:description"
-    content="NOU ANDEMIK is dedicated to keeping our native flora rooted for generations to come."
+    content="Growing, learning and caring for native flora."
   >
-  <meta name="twitter:image" content="https://nou.andemik.com/og.jpg">
 
-  <!-- Structured Data -->
+  <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "NOU ANDEMIK",
-    "url": "https://nou.andemik.com/"
+    "url": "https://nou.andemik.com/",
+    "description": "Growing, learning and caring for native flora."
   }
   </script>
 
   <style>
-
     :root {
-      --background: #ffffff;
-      --text: #171717;
-      --accent: #617451;
-
-      --page-margin: clamp(20px, 4vw, 64px);
+      --background: #F0EFE8;
+      --title: #26382D;
+      --text: #53634F;
+      --image-border: #26382D;
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
     }
 
     html {
-      min-width: 320px;
-      background: var(--background);
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      min-width: 320px;
-      min-height: 100svh;
-
       background: var(--background);
-      color: var(--text);
-
-      font-family:
-        "Helvetica Neue",
-        Helvetica,
-        Arial,
-        sans-serif;
-
-      font-weight: 400;
-
+      color: var(--title);
+      font-family: Arial, Helvetica, sans-serif;
       -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
     }
 
-    a {
-      color: inherit;
-    }
-
-    .site {
-      min-height: 100svh;
-
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-
-      padding:
-        var(--page-margin)
-        var(--page-margin)
-        calc(var(--page-margin) * 0.8);
-    }
-
-    /* Header */
-
-    .header {
+    .page {
+      min-height: 100vh;
       display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
+      flex-direction: column;
     }
 
-    .wordmark,
-    .menu-link {
-      font-family: inherit;
-      font-size: 14px;
-      line-height: 1;
-      font-weight: 400;
-      letter-spacing: 0.08em;
+    /* HEADER */
+
+    header {
+      width: 100%;
+      padding: 30px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--title);
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -0.6px;
       text-decoration: none;
     }
 
-    .wordmark {
-      color: var(--text);
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    /* THREE-LINE MENU */
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-link {
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .menu-dot {
-      color: var(--text);
-      font-size: 10px;
-      line-height: 1;
-      user-select: none;
-    }
-
-    .wordmark:hover,
-    .menu-link:hover,
-    .footer a:hover {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    /* Main */
-
-    main {
-      min-height: 0;
-      position: relative;
-
+    .menu-button {
+      width: 27px;
+      height: 25px;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
     }
 
-    .hero-image {
+    .menu-button span {
       display: block;
-
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-
-      width: min(65%, 560px);
-      max-height: 42svh;
-
-      height: auto;
-      object-fit: contain;
+      width: 100%;
+      height: 2px;
+      background: var(--title);
     }
 
-    .tagline {
-      position: absolute;
-      top: calc(50% + 21svh + 32px);
+    /* MENU */
 
-      width: 100%;
-      max-width: 420px;
+    nav {
+      display: none;
+      padding: 20px 5% 28px;
+      flex-direction: column;
+      gap: 20px;
+    }
 
+    nav.open {
+      display: flex;
+    }
+
+    nav a {
+      color: var(--title);
+      font-size: 18px;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.6;
+    }
+
+    /* MAIN */
+
+    main {
+      flex: 1;
+    }
+
+    /* INTRODUCTION */
+
+    .introduction {
+      padding: 85px 5% 35px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: var(--title);
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.15;
+      font-weight: 500;
+      letter-spacing: -1.2px;
+    }
+
+    .intro-text {
       margin: 0;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+    }
 
-      font-family: inherit;
-      font-size: 14px;
-      line-height: 1.5;
-      font-weight: 400;
-      letter-spacing: 0.01em;
+    /* CENTRAL IMAGE PLACEHOLDER */
 
+    .image-area {
+      width: 100%;
+      padding: 17px 9%;
+    }
+
+    .image-placeholder {
+      width: 100%;
+      aspect-ratio: 2 / 1;
+
+      /* Same colour as the page */
+      background: var(--background);
+
+      /* Visible continuous border */
+      border: 2px solid var(--image-border);
+
+      /* Rounded corners */
+      border-radius: 13px;
+
+      overflow: hidden;
+    }
+
+    /* SUPPORTING SENTENCE */
+
+    .supporting-text {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 17px 24px 65px;
+
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
       text-align: center;
     }
 
-    /* Footer */
+    /* FOOTER */
 
-    .footer {
-      display: grid;
-      grid-template-columns: 1fr auto;
+    footer {
+      width: 100%;
+      padding: 28px 5%;
 
-      align-items: end;
-
+      background: var(--background);
       color: var(--text);
-
-      font-family: inherit;
-      font-size: 10px;
-      line-height: 1.2;
-      font-weight: 400;
-      letter-spacing: 0.04em;
+      font-size: 12px;
     }
 
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 7px;
+    /* DESKTOP */
+
+    @media (min-width: 900px) {
+
+      header {
+        padding: 38px 7%;
+      }
+
+      .introduction {
+        padding: 100px 7% 40px;
+      }
+
+      .image-area {
+        padding: 20px 12%;
+      }
+
     }
 
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .footer a {
-      color: var(--text);
-      text-decoration: none;
-    }
-
-    .footer .contact-link {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .footer-dot {
-      user-select: none;
-    }
-
-    /* Focus */
-
-    .wordmark:focus-visible,
-    .menu-link:focus-visible,
-    .footer a:focus-visible {
-      outline: 1px solid var(--text);
-      outline-offset: 4px;
-    }
-
-    /* Mobile */
+    /* MOBILE */
 
     @media (max-width: 600px) {
 
-      :root {
-        --page-margin: 20px;
+      header {
+        padding: 25px 6%;
       }
 
-      .wordmark {
-        font-size: 14px;
+      .introduction {
+        padding: 65px 6% 30px;
       }
 
-      .menu-link {
-        font-size: 12px;
+      .image-area {
+        padding: 17px 7%;
       }
 
-      .header-right {
-        gap: 8px;
+      footer {
+        padding: 25px 6%;
       }
 
-      .menu-dot {
-        font-size: 9px;
-      }
-
-      .hero-image {
-        width: 85%;
-        max-height: 38svh;
-      }
-
-      .tagline {
-        top: calc(50% + 19svh + 28px);
-
-        max-width: 340px;
-        font-size: 12px;
-        line-height: 1.5;
-      }
-
-      .footer {
-        font-size: 9px;
-      }
-
-      .footer-right {
-        gap: 8px;
-      }
     }
 
-    @media (max-width: 400px) {
+    /* ACCESSIBILITY */
 
-      .wordmark {
-        font-size: 14px;
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
       }
 
-      .menu-link {
-        font-size: 11px;
-        letter-spacing: 0.05em;
-      }
-
-      .header-right {
-        gap: 6px;
-      }
-
-      .footer {
-        font-size: 8px;
-      }
-
-      .footer-right {
-        gap: 7px;
-      }
-    }
-
-    @media (max-width: 340px) {
-
-      :root {
-        --page-margin: 16px;
-      }
-
-      .wordmark {
-        font-size: 14px;
-      }
-
-      .menu-link {
-        font-size: 10px;
-        letter-spacing: 0.04em;
-      }
-
-      .header-right {
-        gap: 5px;
-      }
-
-      .footer {
-        font-size: 8px;
+      nav a {
+        transition: none;
       }
     }
 
@@ -354,108 +279,124 @@
 
 <body>
 
-  <div class="site">
+  <div class="page">
 
-    <!-- Header -->
+    <!-- HEADER -->
 
-    <header class="header">
+    <header>
 
       <a
-        class="wordmark"
-        href="/"
-        aria-label="NOU ANDEMIK home"
+        class="logo"
+        href="https://nou.andemik.com/"
+        aria-label="NOU ANDEMIK homepage"
       >
         NOU ANDEMIK
       </a>
 
-      <nav
-        class="header-right"
-        aria-label="Main navigation"
+      <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mainMenu"
+        type="button"
       >
-
-        <a class="menu-link" href="/about.html">
-          ABOUT
-        </a>
-
-        <span class="menu-dot" aria-hidden="true">·</span>
-
-        <a class="menu-link" href="/nursery.html">
-          NURSERY
-        </a>
-
-        <span class="menu-dot" aria-hidden="true">·</span>
-
-        <a class="menu-link" href="/field.html">
-          FIELD
-        </a>
-
-        <span class="menu-dot" aria-hidden="true">·</span>
-
-        <a class="menu-link" href="/works.html">
-          WORKS
-        </a>
-
-      </nav>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
     </header>
 
-    <!-- Main -->
+    <!-- NAVIGATION -->
 
-    <main aria-label="NOU ANDEMIK">
+    <nav id="mainMenu" aria-label="Main navigation">
 
-      <img
-        class="hero-image"
-        src="/home.jpg"
-        alt=""
-        fetchpriority="high"
-        decoding="async"
+      <a href="/nursery.html">NURSERY</a>
+
+      <a href="/fieldwork.html">FIELDWORK</a>
+
+      <a href="/about.html">ABOUT</a>
+
+      <a href="mailto:YOUR-CONTACT-EMAIL">CONTACT</a>
+
+    </nav>
+
+    <!-- HOMEPAGE -->
+
+    <main>
+
+      <!-- INTRODUCTION -->
+
+      <section class="introduction">
+
+        <h1>Rooted in conservation.</h1>
+
+        <p class="intro-text">
+          Growing, learning and caring for native flora.
+        </p>
+
+      </section>
+
+      <!-- CENTRAL IMAGE PLACEHOLDER -->
+
+      <section
+        class="image-area"
+        aria-label="NOU ANDEMIK featured image"
       >
 
-      <p class="tagline">
-        Keeping our native flora rooted for generations to come.
+        <div
+          class="image-placeholder"
+          aria-hidden="true"
+        ></div>
+
+      </section>
+
+      <!-- SUPPORTING SENTENCE -->
+
+      <p class="supporting-text">
+        Working towards a future where our native flora
+        continues to thrive.
       </p>
 
     </main>
 
-    <!-- Footer -->
+    <!-- FOOTER -->
 
-    <footer class="footer">
-
-      <div class="footer-left">
-        <span>© 2026</span>
-        <span>NOU ANDEMIK</span>
-      </div>
-
-      <nav
-        class="footer-right"
-        aria-label="Footer navigation"
-      >
-
-        <a
-          class="contact-link"
-          href="mailto:nursery@andemik.com"
-        >
-          Contact
-        </a>
-
-        <span class="footer-dot" aria-hidden="true">·</span>
-
-        <a href="/terms.html">
-          Terms
-        </a>
-
-        <span class="footer-dot" aria-hidden="true">·</span>
-
-        <a href="/privacy.html">
-          Privacy
-        </a>
-
-      </nav>
-
+    <footer>
+      NOU ANDEMIK © 2026
     </footer>
 
   </div>
 
-</body>
+  <!-- MENU INTERACTION -->
 
+  <script>
+
+    const menuButton =
+      document.getElementById("menuButton");
+
+    const mainMenu =
+      document.getElementById("mainMenu");
+
+    menuButton.addEventListener("click", () => {
+
+      const isOpen =
+        mainMenu.classList.toggle("open");
+
+      menuButton.setAttribute(
+        "aria-expanded",
+        isOpen
+      );
+
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close menu" : "Open menu"
+      );
+
+    });
+
+  </script>
+
+</body>
 </html>
