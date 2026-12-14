@@ -102,8 +102,8 @@
 
     .logo {
       color: var(--title);
-      font-size: 23px;
-      font-weight: 500;
+      font-size: 25px;
+      font-weight: 700;
       letter-spacing: -0.6px;
       text-decoration: none;
     }
@@ -153,22 +153,16 @@
       position: fixed;
       inset: 0;
       z-index: 1001;
-
       width: 100%;
       min-height: 100vh;
       min-height: 100dvh;
-
       background: var(--background);
-
       display: flex;
       flex-direction: column;
-
       padding: 120px 7% 45px;
-
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-
       transition:
         opacity 0.3s ease,
         visibility 0.3s ease;
@@ -202,15 +196,6 @@
       opacity: 0.6;
     }
 
-    /* HOME AT BOTTOM LEFT */
-
-    .menu-home {
-      margin-top: auto;
-      font-size: 14px;
-      letter-spacing: 0.5px;
-      color: var(--text);
-    }
-
     /* MAIN */
 
     main {
@@ -220,15 +205,15 @@
     /* INTRODUCTION */
 
     .introduction {
-      padding: 85px 5% 35px;
+      padding: 65px 5% 35px;
     }
 
     h1 {
       margin: 0 0 5px;
       color: var(--title);
-      font-size: clamp(26px, 3.2vw, 38px);
+      font-size: clamp(24px, 3vw, 34px);
       line-height: 1.2;
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: -0.8px;
     }
 
@@ -243,7 +228,7 @@
 
     .image-area {
       width: 100%;
-      padding: 17px 9%;
+      padding: 17px 12%;
     }
 
     .image-placeholder {
@@ -286,11 +271,11 @@
       }
 
       .introduction {
-        padding: 100px 7% 40px;
+        padding: 75px 7% 40px;
       }
 
       .image-area {
-        padding: 20px 12%;
+        padding: 20px 15%;
       }
 
       nav {
@@ -308,12 +293,16 @@
         padding: 25px 6%;
       }
 
+      .logo {
+        font-size: 25px;
+      }
+
       .introduction {
-        padding: 65px 6% 30px;
+        padding: 50px 6% 30px;
       }
 
       .image-area {
-        padding: 17px 7%;
+        padding: 17px 9%;
       }
 
       footer {
@@ -399,10 +388,6 @@
         <a href="mailto:YOUR-CONTACT-EMAIL">CONTACT</a>
 
       </div>
-
-      <a class="menu-home" href="https://nou.andemik.com/">
-        HOME
-      </a>
 
     </nav>
 
